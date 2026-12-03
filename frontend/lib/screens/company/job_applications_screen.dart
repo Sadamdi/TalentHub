@@ -39,7 +39,6 @@ class _JobApplicationsScreenState extends State<JobApplicationsScreen> {
         title: Text(
           'Applications: ${widget.jobTitle}',
           style: const TextStyle(
-            fontFamily: 'Poppins',
             fontWeight: FontWeight.w600,
             color: Colors.white,
           ),
@@ -77,7 +76,6 @@ class _JobApplicationsScreenState extends State<JobApplicationsScreen> {
                   Text(
                     'Belum ada lamaran',
                     style: TextStyle(
-                      fontFamily: 'Poppins',
                       fontSize: 18,
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w500,
@@ -87,7 +85,6 @@ class _JobApplicationsScreenState extends State<JobApplicationsScreen> {
                   Text(
                     'Lamaran akan muncul di sini',
                     style: TextStyle(
-                      fontFamily: 'Poppins',
                       fontSize: 14,
                       color: AppColors.textSecondary,
                     ),
@@ -114,7 +111,6 @@ class _JobApplicationsScreenState extends State<JobApplicationsScreen> {
                           : 'U',
                       style: const TextStyle(
                         color: Colors.white,
-                        fontFamily: 'Poppins',
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -122,7 +118,6 @@ class _JobApplicationsScreenState extends State<JobApplicationsScreen> {
                   title: Text(
                     application.applicantName ?? 'Unknown',
                     style: const TextStyle(
-                      fontFamily: 'Poppins',
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
                     ),
@@ -133,7 +128,6 @@ class _JobApplicationsScreenState extends State<JobApplicationsScreen> {
                       Text(
                         application.applicantEmail ?? 'No email',
                         style: const TextStyle(
-                          fontFamily: 'Poppins',
                           color: AppColors.textSecondary,
                         ),
                       ),
@@ -150,7 +144,6 @@ class _JobApplicationsScreenState extends State<JobApplicationsScreen> {
                         child: Text(
                           application.status.toUpperCase(),
                           style: const TextStyle(
-                            fontFamily: 'Poppins',
                             fontSize: 10,
                             color: Colors.white,
                             fontWeight: FontWeight.w500,

@@ -92,7 +92,6 @@ class ApplicationStatusBadge extends StatelessWidget {
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: _getStatusColor(status),
-              fontFamily: 'Poppins',
             ),
           ),
         ],

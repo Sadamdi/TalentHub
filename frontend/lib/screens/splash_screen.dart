@@ -94,7 +94,6 @@ class _SplashScreenState extends State<SplashScreen> {
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textPrimary,
-                fontFamily: 'Poppins',
               ),
             ),
 
@@ -106,7 +105,6 @@ class _SplashScreenState extends State<SplashScreen> {
               style: TextStyle(
                 fontSize: 16,
                 color: AppColors.textSecondary,
-                fontFamily: 'Poppins',
               ),
             ),
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../utils/app_colors.dart';
@@ -13,153 +14,140 @@ class ThemeProvider extends ChangeNotifier {
     _loadThemePreference();
   }
 
-  // Load theme preference from SharedPreferences
   void _loadThemePreference() async {
     _prefs = await SharedPreferences.getInstance();
     _isDarkMode = _prefs?.getBool('isDarkMode') ?? false;
     notifyListeners();
   }
 
-  // Toggle theme and save preference
   Future<void> toggleTheme() async {
     _isDarkMode = !_isDarkMode;
-    await _saveThemePreference();
+    _prefs ??= await SharedPreferences.getInstance();
+    await _prefs!.setBool('isDarkMode', _isDarkMode);
     notifyListeners();
   }
 
-  // Save theme preference to SharedPreferences
-  Future<void> _saveThemePreference() async {
-    _prefs ??= await SharedPreferences.getInstance();
-    await _prefs!.setBool('isDarkMode', _isDarkMode);
-  }
+  ThemeData get themeData => _isDarkMode ? _dark : _light;
 
-  // Get current theme data
-  ThemeData get themeData {
-    return _isDarkMode ? _darkTheme : _lightTheme;
-  }
+  ThemeData get _light => _build(
+        brightness: Brightness.light,
+        bg: AppColors.background,
+        card: AppColors.white,
+        border: AppColors.border,
+        text: AppColors.textPrimary,
+        muted: AppColors.textLight,
+      );
 
-  // Light theme
-  ThemeData get _lightTheme {
-    return ThemeData(
-      brightness: Brightness.light,
-      primarySwatch: Colors.blue,
-      primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.background,
-      cardColor: AppColors.white,
-      dividerColor: AppColors.border,
-      fontFamily: 'Poppins',
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        iconTheme: IconThemeData(color: Colors.white),
-        titleTextStyle: TextStyle(
-          color: Colors.white,
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          fontFamily: 'Poppins',
-        ),
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        filled: true,
-        fillColor: Colors.white,
-        contentPadding: const EdgeInsets.all(16),
-      ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.textLight,
-        elevation: 8,
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.white,
-      ),
-      cardTheme: CardTheme(
-        color: AppColors.white,
-        elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-      ),
-      dialogTheme: DialogTheme(
-        backgroundColor: AppColors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-      ),
+  ThemeData get _dark => _build(
+        brightness: Brightness.dark,
+        bg: AppColors.darkBackground,
+        card: AppColors.darkCard,
+        border: AppColors.darkBorder,
+        text: AppColors.darkTextPrimary,
+        muted: AppColors.darkTextLight,
+      );
+
+  ThemeData _build({
+    required Brightness brightness,
+    required Color bg,
+    required Color card,
+    required Color border,
+    required Color text,
+    required Color muted,
+  }) {
+    final base = ThemeData(brightness: brightness, useMaterial3: true);
+    // fontFamily on ThemeData reaches widgets that set their own TextStyle
+    final family = GoogleFonts.plusJakartaSans().fontFamily;
+    final font = GoogleFonts.plusJakartaSans().fontFamily;
+    final textTheme = base.textTheme
+        .apply(fontFamily: font, bodyColor: text, displayColor: text);
+    final scheme = ColorScheme.fromSeed(
+      seedColor: AppColors.primary,
+      brightness: brightness,
+      primary: AppColors.primary,
+      secondary: AppColors.secondary,
+      surface: card,
     );
-  }
+    final radius = BorderRadius.circular(16);
 
-  // Dark theme
-  ThemeData get _darkTheme {
-    return ThemeData(
-      brightness: Brightness.dark,
-      primarySwatch: Colors.blue,
+    return ThemeData(brightness: brightness, useMaterial3: true, fontFamily: family).copyWith(
+      colorScheme: scheme,
       primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.darkBackground,
-      cardColor: AppColors.darkCard,
-      dividerColor: AppColors.darkBorder,
-      fontFamily: 'Poppins',
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.darkCard,
-        foregroundColor: AppColors.darkTextPrimary,
+      scaffoldBackgroundColor: bg,
+      cardColor: card,
+      dividerColor: border,
+      textTheme: textTheme,
+      splashFactory: InkSparkle.splashFactory,
+      appBarTheme: AppBarTheme(
+        backgroundColor: bg,
+        foregroundColor: text,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        iconTheme: IconThemeData(color: AppColors.darkTextPrimary),
-        titleTextStyle: TextStyle(
-          color: AppColors.darkTextPrimary,
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          fontFamily: 'Poppins',
-        ),
+        centerTitle: false,
+        titleTextStyle: textTheme.titleLarge
+            ?.copyWith(fontWeight: FontWeight.w700, fontSize: 20),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
+          elevation: 0,
+          minimumSize: const Size(0, 52),
+          textStyle: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+          shape: RoundedRectangleBorder(borderRadius: radius),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          minimumSize: const Size(0, 52),
+          side: BorderSide(color: border, width: 1.4),
+          shape: RoundedRectangleBorder(borderRadius: radius),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
         filled: true,
-        fillColor: AppColors.darkCard,
-        contentPadding: const EdgeInsets.all(16),
+        fillColor: card,
+        hintStyle: TextStyle(color: muted, fontSize: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        border: OutlineInputBorder(
+            borderRadius: radius, borderSide: BorderSide(color: border)),
+        enabledBorder: OutlineInputBorder(
+            borderRadius: radius, borderSide: BorderSide(color: border)),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.6),
+        ),
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        shape: const StadiumBorder(),
+        side: BorderSide(color: border),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.darkTextSecondary,
-        elevation: 8,
+        unselectedItemColor: muted,
         type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.darkCard,
+        backgroundColor: card,
+        elevation: 0,
       ),
-      cardTheme: CardTheme(
-        color: AppColors.darkCard,
-        elevation: 2,
+      cardTheme: CardThemeData(
+        color: card,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(color: border)),
       ),
-      dialogTheme: DialogTheme(
-        backgroundColor: AppColors.darkCard,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.ink,
+        shape: RoundedRectangleBorder(borderRadius: radius),
       ),
     );
   }

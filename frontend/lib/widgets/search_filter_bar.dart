@@ -18,109 +18,78 @@ class SearchFilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final card = AppColors.getCardColor(context);
     return Row(
       children: [
         Expanded(
           child: Container(
-            height: 42,
-            padding: const EdgeInsets.all(12),
+            height: 52,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
+              color: card,
+              borderRadius: BorderRadius.circular(16),
               boxShadow: const [
                 BoxShadow(
-                  color: AppColors.shadowMedium,
-                  blurRadius: 10,
-                  offset: Offset(1, 0),
-                ),
-                BoxShadow(
-                  color: AppColors.shadowLight,
-                  blurRadius: 4,
-                  offset: Offset(0, 4),
-                ),
+                    color: AppColors.shadowMedium,
+                    blurRadius: 24,
+                    offset: Offset(0, 10)),
               ],
             ),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const Icon(
-                  Icons.search,
-                  size: 20,
-                  color: AppColors.textLight,
-                ),
-                const SizedBox(width: 12),
+                const Icon(Icons.search_rounded,
+                    size: 22, color: AppColors.textLight),
+                const SizedBox(width: 10),
                 Expanded(
                   child: TextField(
                     controller: searchController,
-                    textAlignVertical: TextAlignVertical.center,
+                    textInputAction: TextInputAction.search,
                     onSubmitted: (_) =>
                         onSearchChanged?.call(searchController?.text ?? ''),
-                    decoration: InputDecoration(
-                      hintText: 'Cari pekerjaan di sini...',
-                      hintStyle: const TextStyle(
-                        color: AppColors.textLight,
-                        fontSize: 12,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w400,
-                        height: 1.0,
-                      ),
+                    style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.getTextPrimaryColor(context)),
+                    decoration: const InputDecoration(
+                      hintText: 'Cari posisi, perusahaan, skill…',
+                      filled: false,
+                      isDense: true,
                       border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                      suffixIcon: GestureDetector(
-                        onTap: () {
-                          searchController?.clear();
-                          onSearchChanged?.call('');
-                        },
-                        child: const Icon(
-                          Icons.clear,
-                          size: 16,
-                          color: AppColors.textLight,
-                        ),
-                      ),
-                    ),
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 12,
-                      fontFamily: 'Poppins',
-                      fontWeight: FontWeight.w400,
-                      height: 1.0,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      contentPadding: EdgeInsets.zero,
                     ),
                   ),
                 ),
+                if (searchController != null)
+                  ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: searchController!,
+                    builder: (_, v, __) => v.text.isEmpty
+                        ? const SizedBox.shrink()
+                        : GestureDetector(
+                            onTap: () {
+                              searchController!.clear();
+                              onSearchChanged?.call('');
+                            },
+                            child: const Icon(Icons.close_rounded,
+                                size: 18, color: AppColors.textLight),
+                          ),
+                  ),
               ],
             ),
           ),
         ),
-        const SizedBox(width: 12),
-        Container(
-          width: 53,
-          height: 42,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.shadowMedium,
-                blurRadius: 10,
-                offset: Offset(1, 0),
-              ),
-              BoxShadow(
-                color: AppColors.shadowLight,
-                blurRadius: 4,
-                offset: Offset(0, 4),
-              ),
-            ],
-          ),
-          child: GestureDetector(
-            onTap: () {
-              // Trigger search when filter/search button is pressed
-              onSearchChanged?.call(searchController?.text ?? '');
-            },
-            child: const Icon(
-              Icons.search,
-              size: 20,
-              color: AppColors.textLight,
+        const SizedBox(width: 10),
+        Material(
+          color: AppColors.ink,
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: onFilterPressed ??
+                () => onSearchChanged?.call(searchController?.text ?? ''),
+            child: const SizedBox(
+              width: 52,
+              height: 52,
+              child: Icon(Icons.tune_rounded, color: Colors.white, size: 22),
             ),
           ),
         ),
