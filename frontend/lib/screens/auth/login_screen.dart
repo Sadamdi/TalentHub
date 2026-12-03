@@ -179,7 +179,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontSize: 32,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
-                      fontFamily: 'Poppins',
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -189,7 +188,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: TextStyle(
                       fontSize: 16,
                       color: AppColors.textSecondary,
-                      fontFamily: 'Poppins',
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -260,11 +258,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                 decoration: const InputDecoration(
                                   hintText: 'Email',
                                   border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  errorBorder: InputBorder.none,
+                                  focusedErrorBorder: InputBorder.none,
+                                  filled: false,
                                   contentPadding: EdgeInsets.zero,
                                   errorStyle: TextStyle(height: 0),
                                   hintStyle: TextStyle(
                                     color: AppColors.textSecondary,
-                                    fontFamily: 'Poppins',
                                     fontSize: 16,
                                   ),
                                 ),
@@ -300,7 +302,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: const TextStyle(
                                     color: AppColors.error,
                                     fontSize: 12,
-                                    fontFamily: 'Poppins',
                                   ),
                                 ),
                               ),
@@ -355,11 +356,15 @@ class _LoginScreenState extends State<LoginScreen> {
                                 decoration: InputDecoration(
                                   hintText: 'Password',
                                   border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  errorBorder: InputBorder.none,
+                                  focusedErrorBorder: InputBorder.none,
+                                  filled: false,
                                   contentPadding: EdgeInsets.zero,
                                   errorStyle: const TextStyle(height: 0),
                                   hintStyle: const TextStyle(
                                     color: AppColors.textSecondary,
-                                    fontFamily: 'Poppins',
                                     fontSize: 16,
                                   ),
                                   suffixIcon: IconButton(
@@ -399,7 +404,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: const TextStyle(
                                     color: AppColors.error,
                                     fontSize: 12,
-                                    fontFamily: 'Poppins',
                                   ),
                                 ),
                               ),
@@ -427,7 +431,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                   'Remember me',
                                   style: TextStyle(
                                     fontSize: 14,
-                                    fontFamily: 'Poppins',
                                     color: AppColors.textSecondary,
                                   ),
                                 ),
@@ -447,7 +450,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 'Forgot Password?',
                                 style: TextStyle(
                                   fontSize: 14,
-                                  fontFamily: 'Poppins',
                                   color: AppColors.primary,
                                 ),
                               ),
@@ -491,7 +493,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                         'Login',
                                         style: TextStyle(
                                           fontSize: 18,
-                                          fontFamily: 'Poppins',
                                           fontWeight: FontWeight.w600,
                                           height: 1.50,
                                         ),
@@ -512,7 +513,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 16,
-                      fontFamily: 'Poppins',
                       fontWeight: FontWeight.w400,
                       height: 1.50,
                     ),
@@ -583,7 +583,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             style: TextStyle(
                               color: AppColors.textPrimary,
                               fontSize: 20,
-                              fontFamily: 'Poppins',
                               fontWeight: FontWeight.w600,
                               height: 1.50,
                             ),
@@ -603,7 +602,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         'Don\'t have an account? ',
                         style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontFamily: 'Poppins',
                         ),
                       ),
                       GestureDetector(
@@ -619,7 +617,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(
                             color: AppColors.primary,
                             fontWeight: FontWeight.w600,
-                            fontFamily: 'Poppins',
                           ),
                         ),
                       ),

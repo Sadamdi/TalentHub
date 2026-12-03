@@ -159,7 +159,6 @@ class _ChatScreenState extends State<ChatScreen> {
         title: const Text(
           'Chat',
           style: TextStyle(
-            fontFamily: 'Poppins',
             fontWeight: FontWeight.w600,
             color: Colors.white,
           ),
@@ -188,7 +187,6 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Text(
                 'Chat tidak ditemukan',
                 style: TextStyle(
-                  fontFamily: 'Poppins',
                   fontSize: 16,
                   color: AppColors.textSecondary,
                 ),
@@ -265,7 +263,6 @@ class _ChatScreenState extends State<ChatScreen> {
                                   Text(
                                     senderName,
                                     style: const TextStyle(
-                                      fontFamily: 'Poppins',
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.primary,
@@ -274,7 +271,6 @@ class _ChatScreenState extends State<ChatScreen> {
                                 Text(
                                   message['message'] ?? '',
                                   style: TextStyle(
-                                    fontFamily: 'Poppins',
                                     fontSize: 14,
                                     color: isMyMessage
                                         ? Colors.white
@@ -285,7 +281,6 @@ class _ChatScreenState extends State<ChatScreen> {
                                 Text(
                                   _formatTimestamp(message['timestamp']),
                                   style: TextStyle(
-                                    fontFamily: 'Poppins',
                                     fontSize: 12,
                                     color: isMyMessage
                                         ? Colors.white70
@@ -320,7 +315,6 @@ class _ChatScreenState extends State<ChatScreen> {
                         decoration: InputDecoration(
                           hintText: 'Ketik pesan...',
                           hintStyle: const TextStyle(
-                            fontFamily: 'Poppins',
                             color: AppColors.textLight,
                           ),
                           border: OutlineInputBorder(
@@ -335,7 +329,6 @@ class _ChatScreenState extends State<ChatScreen> {
                           ),
                         ),
                         style: const TextStyle(
-                          fontFamily: 'Poppins',
                           fontSize: 14,
                         ),
                         maxLines: null,

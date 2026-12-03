@@ -8,7 +8,8 @@ class ApiService {
   late final Dio _dio;
   late final FlutterSecureStorage _storage;
 
-  static const String baseUrl = 'http://43.157.211.134:2550/api';
+  static const String baseUrl = String.fromEnvironment('API_URL',
+      defaultValue: 'http://43.157.211.134:2550/api');
 
   ApiService() {
     _storage = const FlutterSecureStorage();

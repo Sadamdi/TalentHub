@@ -84,7 +84,6 @@ class CompanyProfileScreen extends StatelessWidget {
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary,
-                          fontFamily: 'Poppins',
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -93,7 +92,6 @@ class CompanyProfileScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 16,
                           color: AppColors.textSecondary,
-                          fontFamily: 'Poppins',
                         ),
                       ),
                       if (user.location != null) ...[
@@ -112,7 +110,6 @@ class CompanyProfileScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 14,
                                 color: AppColors.textSecondary,
-                                fontFamily: 'Poppins',
                               ),
                             ),
                           ],
@@ -236,7 +233,6 @@ class CompanyProfileScreen extends StatelessWidget {
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: textColor ?? AppColors.textPrimary,
-                  fontFamily: 'Poppins',
                 ),
               ),
             ),

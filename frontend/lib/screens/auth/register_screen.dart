@@ -169,7 +169,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       fontSize: 32,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
-                      fontFamily: 'Poppins',
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -209,7 +208,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         'Have an account? ',
                         style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontFamily: 'Poppins',
                         ),
                       ),
                       GestureDetector(
@@ -221,7 +219,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           style: TextStyle(
                             color: AppColors.primary,
                             fontWeight: FontWeight.w600,
-                            fontFamily: 'Poppins',
                           ),
                         ),
                       ),
@@ -553,7 +550,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           style: TextStyle(
                             color: AppColors.textPrimary,
                             fontSize: 16,
-                            fontFamily: 'Poppins',
                             fontWeight: FontWeight.w400,
                             height: 1.50,
                           ),
@@ -628,7 +624,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   style: TextStyle(
                                     color: AppColors.textPrimary,
                                     fontSize: 20,
-                                    fontFamily: 'Poppins',
                                     fontWeight: FontWeight.w600,
                                     height: 1.50,
                                   ),
@@ -676,7 +671,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         'Sign Up',
                                         style: TextStyle(
                                           fontSize: 18,
-                                          fontFamily: 'Poppins',
                                           fontWeight: FontWeight.w600,
                                           height: 1.50,
                                         ),
@@ -763,11 +757,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
               hintStyle: const TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 16,
-                fontFamily: 'Poppins',
                 fontWeight: FontWeight.w400,
                 height: 1.50,
               ),
               border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              errorBorder: InputBorder.none,
+              focusedErrorBorder: InputBorder.none,
+              filled: false,
               contentPadding: EdgeInsets.zero,
               suffixIcon: suffixIcon,
             ),
@@ -783,7 +781,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
               style: const TextStyle(
                 color: AppColors.error,
                 fontSize: 12,
-                fontFamily: 'Poppins',
               ),
             ),
           ),
